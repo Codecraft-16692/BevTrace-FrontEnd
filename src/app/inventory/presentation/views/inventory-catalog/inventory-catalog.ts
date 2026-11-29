@@ -12,9 +12,11 @@ import { TranslateModule } from '@ngx-translate/core';
 import { MatTableModule } from '@angular/material/table';
 import { MatIconModule } from '@angular/material/icon';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { MatSortModule, Sort } from '@angular/material/sort';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 import { InventoryStore } from '../../../application/inventory.store';
+import { ProductBatch } from '../../../domain/model/product-batch.entity';
 import { MessageBanner } from '../../../../shared/presentation/components/message-banner/message-banner';
 import { StatusChip } from '../../../../shared/presentation/components/status-chip/status-chip';
 
@@ -24,8 +26,8 @@ import { StatusChip } from '../../../../shared/presentation/components/status-ch
  * @remarks
  * This presentation component follows the "Inventory & Shrinkage Catalog"
  * wireframe. It shows the warehouse indicators (total units, active batches,
- * shrinkage rate) and a searchable, paginated table of batches with their
- * storage zone and status.
+ * shrinkage rate) and a searchable, sortable, paginated table of batches with
+ * their storage zone and status.
  */
 @Component({
   selector: 'app-inventory-catalog',
@@ -36,6 +38,7 @@ import { StatusChip } from '../../../../shared/presentation/components/status-ch
     MatTableModule,
     MatIconModule,
     MatPaginatorModule,
+    MatSortModule,
     MatProgressSpinnerModule,
     MessageBanner,
     StatusChip,
@@ -105,11 +108,35 @@ export class InventoryCatalog implements OnInit {
   });
 
   /**
+   * Active column sort, with an empty direction when the table is unsorted.
+   */
+  protected readonly sort = signal<Sort>({ active: '', direction: '' });
+
+  /**
+   * Filtered batches ordered by the active column sort.
+   */
+  protected readonly sorted = computed(() => {
+    const { active, direction } = this.sort();
+    const batches = this.filtered();
+    if (!active || !direction) return batches;
+    const factor = direction === 'asc' ? 1 : -1;
+    return [...batches].sort((a, b) => {
+      const left = this.sortValue(a, active);
+      const right = this.sortValue(b, active);
+      const result =
+        typeof left === 'number' && typeof right === 'number'
+          ? left - right
+          : String(left).localeCompare(String(right), undefined, { numeric: true, sensitivity: 'base' });
+      return result * factor;
+    });
+  });
+
+  /**
    * Batches of the current page.
    */
   protected readonly page = computed(() => {
     const start = this.pageIndex() * this.pageSize();
-    return this.filtered().slice(start, start + this.pageSize());
+    return this.sorted().slice(start, start + this.pageSize());
   });
 
   /**
@@ -150,6 +177,16 @@ export class InventoryCatalog implements OnInit {
   }
 
   /**
+   * Updates the column sort and returns to the first page.
+   *
+   * @param sort - Sort event emitted by the table header
+   */
+  protected onSort(sort: Sort): void {
+    this.sort.set(sort);
+    this.pageIndex.set(0);
+  }
+
+  /**
    * Handles paginator events.
    *
    * @param event - Page event emitted by the paginator
@@ -157,5 +194,30 @@ export class InventoryCatalog implements OnInit {
   protected onPage(event: PageEvent): void {
     this.pageIndex.set(event.pageIndex);
     this.pageSize.set(event.pageSize);
+  }
+
+  /**
+   * Returns the value used to sort a batch by the given column.
+   *
+   * @param batch - Batch to read the value from
+   * @param column - Column identifier of the active sort
+   */
+  private sortValue(batch: ProductBatch, column: string): string | number {
+    switch (column) {
+      case 'batchNumber':
+        return batch.batchNumber ?? '';
+      case 'product':
+        return batch.productName ?? '';
+      case 'zone':
+        return batch.zoneName ?? '';
+      case 'currentQty':
+        return batch.currentQty ?? 0;
+      case 'expirationDate':
+        return batch.expirationDate ?? '';
+      case 'status':
+        return batch.status ?? '';
+      default:
+        return '';
+    }
   }
 }
