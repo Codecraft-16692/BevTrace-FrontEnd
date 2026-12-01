@@ -1,5 +1,5 @@
 /**
- * Request payload of the sign-up (POST /authentication/registrations).
+ * Request payload of the sign-up (POST /users).
  *
  * @remarks
  * The backend sets the activation state and the creation date itself.

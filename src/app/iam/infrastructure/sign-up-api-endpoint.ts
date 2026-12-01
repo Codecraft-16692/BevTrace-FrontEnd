@@ -4,7 +4,7 @@ import { environment } from '../../../environments/environment';
 import { ErrorHandlingEnabledBaseType } from '../../shared/infrastructure/error-handling-enabled-base-type';
 import { SignUpRequest } from './sign-up.request';
 
-const signUpUrl = `${environment.serverBasePath}/authentication/registrations`;
+const signUpUrl = `${environment.serverBasePath}${environment.usersEndpointPath}`;
 
 /**
  * Account created by the backend after a successful sign-up.
