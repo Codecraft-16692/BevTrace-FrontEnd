@@ -62,7 +62,7 @@ export class TraceabilityApi extends BaseApi {
 
 
   /**
-   * Confirms the delivery (POST /logs/{id}/deliveries).
+   * Confirms the delivery (POST /traceability-logs/{id}/deliveries).
    *
    * @param id         - Log identifier
    * @param receivedBy - Name of the person who received the cargo
@@ -73,7 +73,7 @@ export class TraceabilityApi extends BaseApi {
   }
 
   /**
-   * Rejects the delivery (POST /logs/{id}/rejections).
+   * Rejects the delivery (POST /traceability-logs/{id}/rejections).
    *
    * @param id     - Log identifier
    * @param reason - Rejection reason

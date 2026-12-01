@@ -79,7 +79,7 @@ export class IncidentApi extends BaseApi {
   }
 
   /**
-   * Enables or disables a rule (PATCH /rules/{id}/states).
+   * Enables or disables a rule (PATCH /alert-rules/{id}/states).
    *
    * @param id     - Rule identifier
    * @param active - New activation state
