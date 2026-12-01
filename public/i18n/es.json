@@ -672,15 +672,23 @@
       "members": {
         "mauricio": {
           "area": "Ingeniería de Software",
-          "role": "Arquitecto líder enfocado en la integración IoT y la escalabilidad del backend."
-        },
-        "danitza": {
-          "area": "Ingeniería de Software",
-          "role": "Especialista UI/UX que asegura una experiencia fluida para el personal logístico."
+          "role": "Miembro del equipo CodeCraft en el desarrollo de BevTrace."
         },
         "enrique": {
           "area": "Ingeniería de Software",
-          "role": "Científico de datos que optimiza algoritmos de ruteo y analítica predictiva."
+          "role": "Miembro del equipo CodeCraft en el desarrollo de BevTrace."
+        },
+        "alvar": {
+          "area": "Ingeniería de Software",
+          "role": "Miembro del equipo CodeCraft en el desarrollo de BevTrace."
+        },
+        "giuseppe": {
+          "area": "Ingeniería de Software",
+          "role": "Miembro del equipo CodeCraft en el desarrollo de BevTrace."
+        },
+        "diego": {
+          "area": "Ingeniería de Software",
+          "role": "Miembro del equipo CodeCraft en el desarrollo de BevTrace."
         }
       }
     },
