@@ -108,9 +108,11 @@ export class Home implements OnInit {
    * Members of the CodeCraft team.
    */
   protected readonly team: TeamMember[] = [
-    { key: 'mauricio', name: 'Mauricio Castillo Yataco' },
-    { key: 'danitza', name: 'Danitza Heredia Hoyos' },
-    { key: 'enrique', name: 'Enrique Ochoa Prado' },
+    { key: 'mauricio', name: 'Mauricio Sebastian Castillo Yataco' },
+    { key: 'enrique', name: 'Enrique Augusto Ochoa Prado' },
+    { key: 'alvar', name: 'Alvar Lucas Córdova' },
+    { key: 'giuseppe', name: 'Giuseppe Adrián Villanueva Rodríguez' },
+    { key: 'diego', name: 'Diego Rances Rojas Huaranga' },
   ];
 
   /**
