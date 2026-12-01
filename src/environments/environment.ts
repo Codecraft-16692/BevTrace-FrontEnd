@@ -10,33 +10,33 @@ export const environment = {
 
   // Inventory
   inventoryProductsEndpointPath: '/products',
-  inventoryZonesEndpointPath: '/zones',
+  inventoryZonesEndpointPath: '/warehouse-zones',
   inventoryBatchesEndpointPath: '/batches',
   inventoryWasteRecordsEndpointPath: '/waste-records',
-  inventoryReconciliationsEndpointPath: '/reconciliations',
-  inventoryDiscrepanciesEndpointPath: '/discrepancies',
+  inventoryReconciliationsEndpointPath: '/inventory-reconciliations',
+  inventoryDiscrepanciesEndpointPath: '/inventory-discrepancies',
 
   // Dispatch
   dispatchOrdersEndpointPath: '/dispatch-orders',
   dispatchCargoEndpointPath: '/cargo-assignments',
-  dispatchDestinationsEndpointPath: '/destinations',
+  dispatchDestinationsEndpointPath: '/delivery-destinations',
   dispatchVehiclesEndpointPath: '/vehicles',
   dispatchDriversEndpointPath: '/drivers',
 
   // Traceability
-  traceabilityLogsEndpointPath: '/logs',
+  traceabilityLogsEndpointPath: '/traceability-logs',
   traceabilityCheckpointsEndpointPath: '/route-checkpoints',
   traceabilityDeliveryRecordsEndpointPath: '/delivery-records',
 
   // Telemetry
   telemetryDevicesEndpointPath: '/devices',
-  telemetryModelsEndpointPath: '/models',
+  telemetryModelsEndpointPath: '/device-models',
   telemetryStreamsEndpointPath: '/location-streams',
   telemetryDisconnectionsEndpointPath: '/disconnection-periods',
 
   // Incident
   incidentRecordsEndpointPath: '/incidents',
-  incidentRulesEndpointPath: '/rules',
+  incidentRulesEndpointPath: '/alert-rules',
   incidentActionsEndpointPath: '/corrective-actions',
   incidentNotificationsEndpointPath: '/notifications',
 
