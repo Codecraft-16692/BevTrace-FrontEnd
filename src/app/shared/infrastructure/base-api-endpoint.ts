@@ -7,6 +7,16 @@ import { environment } from '../../../environments/environment';
 import { ErrorHandlingEnabledBaseType } from './error-handling-enabled-base-type';
 
 /**
+ * Related resources whose collection path is not the plural of their name.
+ */
+const COLLECTION_PATHS: Record<string, string> = {
+  zone: environment.inventoryZonesEndpointPath,
+  destination: environment.dispatchDestinationsEndpointPath,
+  log: environment.traceabilityLogsEndpointPath,
+  model: environment.telemetryModelsEndpointPath,
+};
+
+/**
  * Abstract base class for BevTrace API endpoints handling CRUD operations.
  * @remarks Provides common GET/POST/PUT/PATCH/DELETE methods using the BevTrace
  * REST API conventions. All IDs are numeric. Each bounded context endpoint
@@ -65,6 +75,8 @@ export abstract class BaseApiEndpoint<
    * @returns The plural collection name, for example `batches`.
    */
   private collectionOf(name: string): string {
+    const path = COLLECTION_PATHS[name];
+    if (path) return path.replace(/^\//, '');
     return /(ch|s|x)$/.test(name) ? `${name}es` : `${name}s`;
   }
 
