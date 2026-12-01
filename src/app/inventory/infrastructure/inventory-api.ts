@@ -147,7 +147,7 @@ export class InventoryApi extends BaseApi {
   }
 
   /**
-   * Runs a reconciliation (POST /reconciliations).
+   * Runs a reconciliation (POST /inventory-reconciliations).
    *
    * @param counts - Counted quantity per batch
    * @returns Observable completing when the reconciliation was created
@@ -177,7 +177,7 @@ export class InventoryApi extends BaseApi {
 
 
   /**
-   * Confirms a reconciliation (POST /reconciliations/{id}/confirmations).
+   * Confirms a reconciliation (POST /inventory-reconciliations/{id}/confirmations).
    *
    * @param id - Reconciliation identifier
    * @returns Observable completing when it was confirmed
@@ -196,7 +196,7 @@ export class InventoryApi extends BaseApi {
 
 
   /**
-   * Resolves a discrepancy (POST /discrepancies/{id}/resolutions).
+   * Resolves a discrepancy (POST /inventory-discrepancies/{id}/resolutions).
    *
    * @param id   - Discrepancy identifier
    * @param note - Explanatory note
