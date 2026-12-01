@@ -168,14 +168,17 @@
   }
 
   .team-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 24px;
     max-width: 1000px;
     margin: 0 auto;
   }
 
   .member {
+    flex: 0 1 calc((100% - 48px) / 3);
+    text-align: center;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -356,9 +359,12 @@
     }
 
     .feature-grid,
-    .plan-grid,
-    .team-grid {
+    .plan-grid {
       grid-template-columns: 1fr;
+    }
+
+    .member {
+      flex-basis: 100%;
     }
 
     .pricing-head {
