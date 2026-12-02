@@ -298,30 +298,78 @@
   }
 
   .footer {
+    padding: 56px 48px 0;
+    background: #082f34;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.1fr 1.3fr;
+    gap: 40px;
+    padding-bottom: 48px;
+  }
+
+  .footer-col {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
-    padding: 24px 48px;
-    background: #08454b;
-    color: rgba(255, 255, 255, 0.8);
-    font-size: 13px;
+    flex-direction: column;
+    gap: 11px;
   }
 
   .footer-brand {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .footer-links {
-    display: flex;
-    gap: 24px;
-  }
-
-  .footer-links a {
-    color: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
     text-decoration: none;
+  }
+
+  .footer-brand img {
+    height: 26px;
+    width: auto;
+  }
+
+  .footer-col p {
+    margin: 0;
+    max-width: 34ch;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 14px;
+  }
+
+  .footer-col-title {
+    margin-bottom: 4px;
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .footer-col a {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    text-decoration: none;
+  }
+
+  .footer-col a:hover {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .footer-note {
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 13px;
+  }
+
+  .footer-bottom {
+    padding: 24px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 13px;
   }
 
   @media (max-width: 900px) {
@@ -356,6 +404,19 @@
     .watermark {
       opacity: 0.08;
       right: -20%;
+    }
+
+    .footer {
+      padding: 40px 16px 0;
+    }
+
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+      row-gap: 36px;
+    }
+
+    .footer-col--brand {
+      grid-column: 1 / -1;
     }
 
     .feature-grid,

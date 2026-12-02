@@ -2,7 +2,30 @@
 
 Angular frontend for BevTrace, a beverage logistics and traceability platform covering inventory, dispatch, traceability, IoT telemetry, incidents, analytics and subscriptions.
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+## Live demo
+
+| Product | URL |
+|---|---|
+| Web application | https://bev-trace-front-end.vercel.app |
+| Landing page | https://bev-trace-landing-page.vercel.app |
+| RESTful API documentation (Swagger) | https://bevtrace-backend-production-fcb0f88f.up.railway.app/swagger-ui/index.html |
+
+## Related repositories
+
+| Product | Repository |
+|---|---|
+| Landing page | https://github.com/Codecraft-16692/BevTrace-LandingPage |
+| Web services | https://github.com/Codecraft-16692/BevTrace-BackEnd |
+| Project report | https://github.com/Codecraft-16692/BevTrace-Report |
+
+## Technologies
+
+- **Angular 22** with standalone components and lazy loaded routes.
+- **Angular Material 22** for the user interface components.
+- **ngx-translate 17** for internationalization: English by default and Spanish.
+- **Chart.js 4 with ng2-charts 10** for the analytics charts.
+- **TypeScript 6**.
+- **Vercel** for hosting.
 
 ## Getting started
 
@@ -22,15 +45,17 @@ Once the server is running, open your browser and navigate to `http://localhost:
 
 The API base URL is set in `src/environments/environment.development.ts` (development) and `src/environments/environment.ts` (production). The backend allows `http://localhost:4200` through CORS by default; use its `CORS_ORIGINS` variable for other origins.
 
-## Test credentials
+## Test accounts
 
-Available when the backend runs with `bevtrace.seed.enabled=true`. Otherwise create users with the sign-up form.
+Accounts of the deployed application:
 
 | Role | Email | Password |
 |---|---|---|
-| Administrator | bevtrace@admin.com | Admin1234 |
+| Administrator | admin@bevtrace.com | Admin12345 |
 | Logistics Manager | alex.rivera@bevtrace.com | Logistics1 |
 | Warehouse Operator | maria.paz@bevtrace.com | Warehouse1 |
+
+When the backend runs locally with the `dev` profile it only creates the administrator. New logistics managers and warehouse operators register with the sign-up form and can sign in after the administrator grants them a permission.
 
 ## Bounded contexts
 
@@ -43,37 +68,35 @@ Available when the backend runs with `bevtrace.seed.enabled=true`. Otherwise cre
 | `telemetry` | Connectivity dashboard (critical > 30 min), provisioning, read-only readings (auto-refresh) |
 | `incident` | Anomaly detection, rules, incidents, corrective actions, notifications |
 | `analytics` | KPI dashboard (OTIF, Fill Rate, ERI, rotation, shrinkage) and reports with CSV export |
-| `subscription` | Plans, simulated payment, billing, newsletter, contact and admin view |
+| `subscription` | Plans, simulated payment, billing and admin view |
 | `shared` | Layout, public bar, language switcher, landing page, dashboard, common components |
 
 Each bounded context follows a DDD layered structure: `domain`, `application`, `infrastructure` and `presentation`.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
 ## Building
-
-To build the project run:
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+The build artifacts are stored in the `dist/` directory. The production build optimizes the application for performance and speed.
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Deployment
 
-## Additional resources
+Vercel builds and publishes the `main` branch as the production site. Every pull request gets a preview deployment.
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Branching and commits
+
+The repository follows GitFlow: `main` holds the released versions, `develop` integrates the work, and each change is made in a `feature/*`, `fix/*` or `docs/*` branch that is merged into `develop` through a pull request. Commit messages follow Conventional Commits.
+
+## Team - CodeCraft
+
+| Name | Code |
+|---|---|
+| Mauricio Sebastian Castillo Yataco | U202113229 |
+| Enrique Augusto Ochoa Prado | U202411222 |
+| Alvar Lucas Córdova | U202324461 |
+| Giuseppe Adrián Villanueva Rodríguez | U20221C554 |
+| Diego Rances Rojas Huaranga | U20241E096 |
+
+Software Engineering students at Universidad Peruana de Ciencias Aplicadas (UPC).
