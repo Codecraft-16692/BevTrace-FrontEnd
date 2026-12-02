@@ -22,15 +22,17 @@ Once the server is running, open your browser and navigate to `http://localhost:
 
 The API base URL is set in `src/environments/environment.development.ts` (development) and `src/environments/environment.ts` (production). The backend allows `http://localhost:4200` through CORS by default; use its `CORS_ORIGINS` variable for other origins.
 
-## Test credentials
+## Test accounts
 
-Available when the backend runs with `bevtrace.seed.enabled=true`. Otherwise create users with the sign-up form.
+Accounts of the deployed application:
 
 | Role | Email | Password |
 |---|---|---|
-| Administrator | bevtrace@admin.com | Admin1234 |
+| Administrator | admin@bevtrace.com | Admin12345 |
 | Logistics Manager | alex.rivera@bevtrace.com | Logistics1 |
 | Warehouse Operator | maria.paz@bevtrace.com | Warehouse1 |
+
+When the backend runs locally with the `dev` profile it only creates the administrator. New logistics managers and warehouse operators register with the sign-up form and can sign in after the administrator grants them a permission.
 
 ## Bounded contexts
 
@@ -43,7 +45,7 @@ Available when the backend runs with `bevtrace.seed.enabled=true`. Otherwise cre
 | `telemetry` | Connectivity dashboard (critical > 30 min), provisioning, read-only readings (auto-refresh) |
 | `incident` | Anomaly detection, rules, incidents, corrective actions, notifications |
 | `analytics` | KPI dashboard (OTIF, Fill Rate, ERI, rotation, shrinkage) and reports with CSV export |
-| `subscription` | Plans, simulated payment, billing, newsletter, contact and admin view |
+| `subscription` | Plans, simulated payment, billing and admin view |
 | `shared` | Layout, public bar, language switcher, landing page, dashboard, common components |
 
 Each bounded context follows a DDD layered structure: `domain`, `application`, `infrastructure` and `presentation`.
