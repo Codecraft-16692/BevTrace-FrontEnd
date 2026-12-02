@@ -704,9 +704,21 @@
       "send": "Enviar solicitud"
     },
     "footer": {
-      "tagline": "Optimizando la logística de bebidas con trazabilidad IoT.",
-      "terms": "Términos y Condiciones",
-      "privacy": "Política de Privacidad"
+      "tagline": "Un proyecto de <strong>CodeCraft</strong>: plataforma SaaS de trazabilidad inteligente para distribución de bebidas.",
+      "colProduct": "Producto",
+      "colProject": "Proyecto",
+      "colContact": "Contacto",
+      "colLegal": "Legal",
+      "linkSolution": "Solución",
+      "linkFeatures": "Funciones",
+      "linkPlans": "Planes",
+      "linkResults": "Resultados esperados",
+      "linkTeam": "Equipo",
+      "terms": "Términos de servicio",
+      "privacy": "Política de privacidad",
+      "contactNote": "Te respondemos lo antes posible.",
+      "legalNote": "Reglas claras y en lenguaje simple.",
+      "copyright": "© 2026 CodeCraft · BevTrace. Proyecto académico de Ingeniería de Software, UPC."
     },
     "audience": {
       "title": "¿A quién sirve BevTrace?"
