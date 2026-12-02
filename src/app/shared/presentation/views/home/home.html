@@ -131,13 +131,44 @@
 </section>
 
 <footer class="footer">
-  <div class="footer-brand">
-    <strong>BevTrace</strong>
-    <span>{{ 'landing.footer.tagline' | translate }}</span>
+  <div class="footer-grid">
+    <div class="footer-col footer-col--brand">
+      <a class="footer-brand" href="https://bev-trace-landing-page.vercel.app" target="_blank" rel="noopener noreferrer">
+        <img src="/logo-mark-white.png" alt="" />
+        <span>BevTrace</span>
+      </a>
+      <p [innerHTML]="'landing.footer.tagline' | translate"></p>
+    </div>
+
+    <nav class="footer-col" [attr.aria-label]="'landing.footer.colProduct' | translate">
+      <span class="footer-col-title">{{ 'landing.footer.colProduct' | translate }}</span>
+      <a href="https://bev-trace-landing-page.vercel.app/#problema" target="_blank" rel="noopener noreferrer">{{ 'landing.footer.linkSolution' | translate }}</a>
+      <a href="https://bev-trace-landing-page.vercel.app/#funciones" target="_blank" rel="noopener noreferrer">{{ 'landing.footer.linkFeatures' | translate }}</a>
+      <a href="https://bev-trace-landing-page.vercel.app/#planes" target="_blank" rel="noopener noreferrer">{{ 'landing.footer.linkPlans' | translate }}</a>
+      <a href="https://bev-trace-landing-page.vercel.app/#resultados" target="_blank" rel="noopener noreferrer">{{ 'landing.footer.linkResults' | translate }}</a>
+    </nav>
+
+    <nav class="footer-col" [attr.aria-label]="'landing.footer.colProject' | translate">
+      <span class="footer-col-title">{{ 'landing.footer.colProject' | translate }}</span>
+      <a href="https://bev-trace-landing-page.vercel.app/#equipo" target="_blank" rel="noopener noreferrer">{{ 'landing.footer.linkTeam' | translate }}</a>
+      <a href="https://github.com/Codecraft-16692" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+
+    <nav class="footer-col" [attr.aria-label]="'landing.footer.colContact' | translate">
+      <span class="footer-col-title">{{ 'landing.footer.colContact' | translate }}</span>
+      <a href="mailto:contacto@bevtrace.example">contacto&#64;bevtrace.example</a>
+      <span class="footer-note">{{ 'landing.footer.contactNote' | translate }}</span>
+    </nav>
+
+    <nav class="footer-col" [attr.aria-label]="'landing.footer.colLegal' | translate">
+      <span class="footer-col-title">{{ 'landing.footer.colLegal' | translate }}</span>
+      <a href="https://bev-trace-landing-page.vercel.app/legal/terminos.html" target="_blank" rel="noopener noreferrer">{{ 'landing.footer.terms' | translate }}</a>
+      <a href="https://bev-trace-landing-page.vercel.app/legal/privacidad.html" target="_blank" rel="noopener noreferrer">{{ 'landing.footer.privacy' | translate }}</a>
+      <span class="footer-note">{{ 'landing.footer.legalNote' | translate }}</span>
+    </nav>
   </div>
-  <div class="footer-links">
-    <a href="https://bev-trace-landing-page.vercel.app/legal/terminos.html" target="_blank" rel="noopener noreferrer">{{ 'landing.footer.terms' | translate }}</a>
-    <a href="https://bev-trace-landing-page.vercel.app/legal/privacidad.html" target="_blank" rel="noopener noreferrer">{{ 'landing.footer.privacy' | translate }}</a>
+
+  <div class="footer-bottom">
+    <span>{{ 'landing.footer.copyright' | translate }}</span>
   </div>
-  <span class="copy">© 2026 BevTrace · CodeCraft · Universidad Peruana de Ciencias Aplicadas</span>
 </footer>
