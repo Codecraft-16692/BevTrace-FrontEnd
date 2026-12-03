@@ -1,5 +1,7 @@
 # BevTrace Frontend
 
+![Angular](https://img.shields.io/badge/Angular-22-DD0031?logo=angular&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white) ![Angular Material](https://img.shields.io/badge/Angular_Material-22-757575?logo=angular&logoColor=white) ![Chart.js](https://img.shields.io/badge/Chart.js-FF6384?logo=chartdotjs&logoColor=white) ![ngx-translate](https://img.shields.io/badge/i18n-ngx--translate-0D5C63) ![Deploy](https://img.shields.io/badge/Deploy-Vercel-000000?logo=vercel&logoColor=white)
+
 Angular frontend for BevTrace, a beverage logistics and traceability platform covering inventory, dispatch, traceability, IoT telemetry, incidents, analytics and subscriptions.
 
 ## Live demo
